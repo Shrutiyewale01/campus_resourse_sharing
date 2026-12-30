@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Profile - ResourceWala</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f0fc;
+            margin: 0;
+            padding: 30px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #6036a5;
+        }
+
+        .profile-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        .profile-icon {
+            background: #6036a5;
+            color: white;
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 35px;
+            margin: 0 auto 20px;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            font-weight: bold;
+            color: #6036a5;
+        }
+
+        input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            margin-top: 7px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #6036a5;
+        }
+
+        input[readonly] {
+            background: #eee;
+        }
+
+        .info {
+            margin-top: 20px;
+            color: #666;
+        }
+
+        button, .back {
+            display: inline-block;
+            background: #6036a5;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            text-decoration: none;
+            margin-top: 22px;
+            font-size: 14px;
+        }
+
+        button:hover, .back:hover {
+            background: #47247f;
+        }
+
+        .message {
+            background: #e5f6e9;
+            color: #216b35;
+            padding: 12px;
+            border-radius: 7px;
+            margin-bottom: 15px;
+        }
+
+        .button-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Student Profile</h1>
+
+    <div class="profile-card">
+
+        <div class="profile-icon">👤</div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <label>Username</label>
+            <input
+                type="text"
+                value="{{ student.username }}"
+                readonly
+            >
+
+            <label>First Name</label>
+            <input
+                type="text"
+                name="first_name"
+                value="{{ student.first_name }}"
+                required
+            >
+
+            <label>Last Name</label>
+            <input
+                type="text"
+                name="last_name"
+                value="{{ student.last_name }}"
+            >
+
+            <label>Email Address</label>
+            <input
+                type="email"
+                name="email"
+                value="{{ student.email }}"
+            >
+
+            <label>Account Created</label>
+            <input
+                type="text"
+                value="{{ student.date_joined|date:'d M Y' }}"
+                readonly
+            >
+
+            <div class="button-row">
+
+                <button type="submit">
+                    Save Changes
+                </button>
+
+                <a href="{% url 'dashboard' %}" class="back">
+                    Back to Dashboard
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

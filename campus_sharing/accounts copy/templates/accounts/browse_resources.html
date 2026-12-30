@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Browse Resources | ResourceWala</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f0fc;
+            color: #333;
+        }
+
+        header {
+            background: #6036a5;
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+        }
+
+        main {
+            padding: 35px;
+        }
+
+        h1 {
+            color: #6036a5;
+        }
+
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            border-radius: 14px;
+            box-shadow: 0 3px 12px #ddd;
+        }
+
+        .category {
+            color: #6036a5;
+            font-weight: bold;
+        }
+
+        .price {
+            color: #6036a5;
+            font-size: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    {% if messages %}
+    {% for message in messages %}
+        <p style="color: green; font-weight: bold;">{{ message }}</p>
+    {% endfor %}
+{% endif %}
+
+<header>
+    <h2>ResourceWala</h2>
+    <a href="/dashboard/">Back to Dashboard</a>
+</header>
+
+<main>
+    <h1>Browse Resources</h1>
+    <p>Discover books, notes and study materials shared by students.</p>
+
+    {% if resources %}
+        <div class="resource-grid">
+
+            {% for resource in resources %}
+                <div class="card">
+                    <p class="category">{{ resource.category }}</p>
+
+                    <h2>{{ resource.title }}</h2>
+
+                    <p>{{ resource.description }}</p>
+
+                    <p class="price">₹{{ resource.price }}</p>
+
+                    <p>Uploaded by: {{ resource.owner.username }}</p>
+                    {% if resource.owner != request.user %}
+    <form method="POST" action="{% url 'request_resource' resource.id %}">
+    {% csrf_token %}
+    <button type="submit">Request This Resource</button>
+</form>
+{% endif %}
+                </div>
+            {% endfor %}
+
+        </div>
+    {% else %}
+        <p>No resources available yet.</p>
+    {% endif %}
+
+</main>
+
+</body>
+</html>

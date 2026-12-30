@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Purchase History - ResourceWala</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f0fc;
+            margin: 0;
+            padding: 30px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #6036a5;
+            text-align: center;
+        }
+
+        h2 {
+            color: #6036a5;
+            margin-top: 35px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        .status {
+            font-weight: bold;
+        }
+
+        .pending {
+            color: #d18b00;
+        }
+
+        .accepted {
+            color: green;
+        }
+
+        .rejected {
+            color: red;
+        }
+
+        .back {
+            display: inline-block;
+            background: #6036a5;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 7px;
+            text-decoration: none;
+            margin-top: 20px;
+        }
+
+        .empty {
+            color: #777;
+            padding: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Purchase History</h1>
+
+    <h2>Requests I Sent</h2>
+
+    {% for item in sent_requests %}
+
+        <div class="card">
+
+            <h3>{{ item.resource.title }}</h3>
+
+            <p>
+                Owner: {{ item.resource.owner.username }}
+            </p>
+
+            <p>
+                Requested Date: {{ item.created_at|date:"d M Y" }}
+            </p>
+
+            <p>
+                Status:
+                <span class="status {{ item.status|lower }}">
+                    {{ item.status }}
+                </span>
+            </p>
+
+        </div>
+
+    {% empty %}
+
+        <p class="empty">You have not sent any purchase requests yet.</p>
+
+    {% endfor %}
+
+
+    <h2>Requests I Received</h2>
+
+    {% for item in received_requests %}
+
+        <div class="card">
+
+            <h3>{{ item.resource.title }}</h3>
+
+            <p>
+                Requested By: {{ item.requester.username }}
+            </p>
+
+            <p>
+                Requested Date: {{ item.created_at|date:"d M Y" }}
+            </p>
+
+            <p>
+                Status:
+                <span class="status {{ item.status|lower }}">
+                    {{ item.status }}
+                </span>
+            </p>
+
+        </div>
+
+    {% empty %}
+
+        <p class="empty">You have not received any purchase requests yet.</p>
+
+    {% endfor %}
+
+    <a href="{% url 'dashboard' %}" class="back">
+        Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

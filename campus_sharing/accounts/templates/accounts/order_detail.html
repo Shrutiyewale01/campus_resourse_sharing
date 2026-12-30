@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Details | ResourceWala</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f0fc;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            max-width: 650px;
+            margin: 30px auto;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            color: #6036a5;
+        }
+
+        .status {
+            color: #6036a5;
+            font-weight: bold;
+        }
+
+        a {
+            color: #6036a5;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .pay-button {
+    display: inline-block;
+    background: #6036a5;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+    margin-top: 15px;
+}
+
+.payment-card {
+    background: #f4f0fc;
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Order Details</h1>
+
+    <p><b>Order ID:</b> #{{ order.id }}</p>
+
+    <p><b>Resource:</b>
+        {{ order.purchase_request.resource.title }}
+    </p>
+
+    <p><b>Buyer:</b>
+        {{ order.purchase_request.requester.username }}
+    </p>
+
+    <p><b>Seller:</b>
+        {{ order.purchase_request.resource.owner.username }}
+    </p>
+
+    <p><b>Total Amount:</b> ₹{{ order.total_amount }}</p>
+
+    <p><b>Balance Amount:</b> ₹{{ order.balance_amount }}</p>
+
+    <p><b>Order Date:</b>
+        {{ order.order_date|date:"d M Y, h:i A" }}
+    </p>
+
+    <p class="status">
+        Order Status: {{ order.order_status }}
+    </p>
+    <p><b>Resource Status:</b>
+    {{ order.purchase_request.resource.status }}
+</p>
+
+
+    {% if order.order_status != 'Paid' and order.purchase_request.requester == request.user %}
+
+    <a href="{% url 'payment' order.id %}" class="pay-button">
+        Pay Now
+    </a>
+
+{% endif %}
+
+<hr>
+
+<h2>Payment History</h2>
+
+{% for payment in order.payments.all %}
+
+    <div class="payment-card">
+
+        <p><b>Transaction ID:</b>
+            {{ payment.transaction_reference }}
+        </p>
+
+        <p><b>Amount:</b> ₹{{ payment.amount }}</p>
+
+        <p><b>Payment Method:</b> {{ payment.payment_type }}</p>
+
+        <p><b>Status:</b> {{ payment.payment_status }}</p>
+
+        <p><b>Date:</b>
+            {{ payment.payment_date|date:"d M Y, h:i A" }}
+        </p>
+
+    </div>
+
+{% empty %}
+
+    <p>No payment attempts yet.</p>
+
+{% endfor %}
+
+    <hr>
+
+    <p>Payment will be available through the Demo Payment Gateway.</p>
+
+    <br>
+
+    <a href="{% url 'orders' %}">← Back to Orders</a>
+
+    <br><br>
+
+    <a href="{% url 'dashboard' %}">Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

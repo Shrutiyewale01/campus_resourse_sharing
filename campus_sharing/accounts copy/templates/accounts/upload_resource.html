@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Upload Resource | ResourceWala</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f0fc;
+            color: #333;
+        }
+
+        header {
+            background: #6036a5;
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px #ddd;
+        }
+
+        h1 {
+            color: #6036a5;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0 18px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #6036a5;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #48247f;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>ResourceWala</h2>
+    <a href="/dashboard/">Back to Dashboard</a>
+</header>
+
+<div class="container">
+
+    <h1>Upload Your Resource</h1>
+    <p>Share your books, notes and study materials with other students.</p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Upload Resource</button>
+    </form>
+
+</div>
+
+</body>
+</html>
